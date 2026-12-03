@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dorothy Chou — AI Production Portfolio</title>
+<meta name="description" content="Producer and art director building AI production systems for campaign stills, motion and video.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--paper:#f7f3ec;--ink:#26231f;--muted:#7d7569;--line:#ddd5c8;--green:#2f3b32;--gold:#a8874a;--card:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:300 16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.kicker{font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:400}
+h2.display{font-size:clamp(40px,6vw,72px);margin:10px 0 14px;text-wrap:balance}
+h3.display{font-size:clamp(22px,2.6vw,30px);margin-bottom:8px}
+.dek{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);line-height:1.3;max-width:760px}
+p{max-width:68ch}
+.muted{color:var(--muted)}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:20px}
+.grid>*,.acts>*,.stats>*,.pipe>*,.steps>*{min-width:0}
+body{overflow-x:hidden}
+figure img{width:100%}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px}
+.facts{border-top:1px solid var(--line);margin-top:22px}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.num{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:22px}
+/* header */
+header{padding:22px 0;position:sticky;top:0;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed";font-weight:600;font-size:24px;text-transform:uppercase;text-decoration:none}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+/* hero */
+.hero{padding:72px 0 64px;border-top:0}
+.hero h1{font-size:clamp(54px,10vw,132px)}
+.hero .lead{margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stats div{background:var(--paper);padding:20px 18px}
+.stats strong{display:block;font-family:"Barlow Condensed";font-weight:600;font-size:40px;line-height:1}
+.stats span{font-size:13px;color:var(--muted)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:12px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.btn.dark{background:var(--ink);color:var(--paper)}
+/* media */
+.film{position:relative;background:#111}
+.film video{width:100%;height:auto}
+.vert{max-width:420px}
+.film.vert video{aspect-ratio:9/16;object-fit:cover;background:#111}
+.ratio-916{aspect-ratio:9/16;object-fit:cover;width:100%}
+.cover{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.steps li{counter-increment:s;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px minmax(0,1fr)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"Cormorant Garamond";font-style:italic;color:var(--gold);font-size:20px}
+.steps b{font-weight:500}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:28px 0}
+.pipe div{background:var(--card);border:1px solid var(--line);padding:16px 14px;font-size:14px;position:relative}
+.dark-band .pipe div{color:var(--ink)}
+.pipe div.qc{background:var(--gold);color:#fff;border-color:var(--gold)}
+.pipe small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.table-wrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.acts h4{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;font-size:20px;margin:2px 0 6px}
+.acts p{font-size:14px;color:#4a443d;min-height:5.2em}
+.acts .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.acts img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.dark-band{background:var(--green);color:#f1ece2}
+.dark-band .kicker,.dark-band .cap,.dark-band .muted{color:rgba(241,236,226,.7)}
+.dark-band .facts,.dark-band .facts div{border-color:rgba(241,236,226,.22)}
+.dark-band .facts b{color:rgba(241,236,226,.6)}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.principles div{border-top:2px solid var(--gold);padding-top:14px}
+.principles b{font-weight:500;display:block;margin-bottom:4px}
+footer{padding:80px 0 60px;border-top:1px solid var(--line)}
+footer .display{font-size:clamp(44px,8vw,96px)}
+@media (max-width:900px){
+  .g3,.g4,.acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.principles{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  .g3,.g4{grid-template-columns:1fr}
+  .facts div{grid-template-columns:1fr;gap:2px}
+  nav{gap:14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Dorothy Chou</a>
+    <nav>
+      <a href="#grandma">AI film</a>
+      <a href="#preena">AI pipeline</a>
+      <a href="#versioning">Versioning</a>
+      <a href="#shoots">Shoots</a>
+      <a href="#responsible-ai">Responsible AI</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Producer &middot; AI Production Systems &middot; New York</div>
+    <h1 class="display">AI production,<br>from brief to delivery</h1>
+    <p class="dek lead">I produce campaign stills, motion and video end to end, and I build the AI workflows and tools that make that production repeatable, reviewable and on brand.</p>
+    <div class="cta">
+      <a class="btn dark" href="#grandma">See the work</a>
+      <a class="btn" href="https://dorothy-c-creative.netlify.app/" target="_blank" rel="noopener">Full portfolio</a>
+      <a class="btn" href="https://www.linkedin.com/in/dorothy-chou-447344b1/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div><strong>30s</strong><span>AI holiday film, produced end to end</span></div>
+      <div><strong>20</strong><span>storyboard stills before any video</span></div>
+      <div><strong>11</strong><span>tracked revision steps on a single shot</span></div>
+      <div><strong>9</strong><span>formats versioned from one campaign</span></div>
+      <div><strong>1st</strong><span>place, AI hackathon 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 1: GRANDMA -->
+<section id="grandma">
+  <div class="wrap">
+    <div class="kicker">Case study 01 &middot; Forme Studio holiday campaign</div>
+    <h2 class="display">The Grandma Series</h2>
+    <p class="dek">A 30-second AI film, produced like a live-action shoot: brief, storyboard, references, reviews, tests and delivery.</p>
+    <div class="grid g2" style="margin-top:36px;align-items:start">
+      <div class="film vert">
+        <video controls playsinline preload="none" poster="assets/img/grandma-poster.jpg" src="assets/video/grandma-reel-nov30.mp4" aria-label="The Grandma Series, finished 30-second film"></video>
+      </div>
+      <div>
+        <div class="facts" style="margin-top:0">
+          <div><b>Role</b><span>Producer and art director: brand adaptation, storyboard, AI image and video production, reviews, edit and delivery.</span></div>
+          <div><b>Deliverables</b><span>Vertical film for Reels, carousels, captions and scheduling files.</span></div>
+          <div><b>Tools</b><span>Preena for stills, Veo for video, ElevenLabs for voiceover, Python and ffmpeg for fixes and editing, Metricool for scheduling.</span></div>
+          <div><b>AI use</b><span>Scenes and people are AI-generated. Sophie&rsquo;s look is based on a brand model photo. Selected earrings were corrected without AI.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="display" style="margin-top:64px">Production workflow</h3>
+    <ol class="steps">
+      <li><span><b>Brief</b> &middot; reference structure, product, story and brand requirements</span></li>
+      <li><span><b>Storyboard</b> &middot; story, pacing and product moments before any images</span></li>
+      <li><span><b>References</b> &middot; product photos, dimensions, character sheets, styling</span></li>
+      <li><span><b>AI stills</b> &middot; set up each shot, generate options, select a take</span></li>
+      <li><span><b>Review</b> &middot; each shot marked OK or needs changes, with notes</span></li>
+      <li><span><b>Fix</b> &middot; rework only flagged shots and keep earlier versions</span></li>
+      <li><span><b>Video test</b> &middot; check motion and jewelry at 720p before final clips</span></li>
+      <li><span><b>Edit</b> &middot; clips, voiceover, captions, music and color</span></li>
+      <li><span><b>Delivery</b> &middot; Reels, carousels, captions and scheduling files</span></li>
+    </ol>
+
+    <h3 class="display" style="margin-top:64px">The story in four acts</h3>
+    <p class="muted">Round 4 storyboard, approved before video. In the final cut, the opening became a hug and the Christmas-morning shots were left out.</p>
+    <div class="acts">
+      <div><div class="num">Act I</div><h4>The refusal</h4><p>Grandma presses cash into Sophie&rsquo;s hand. Sophie says no, so Grandma gives her cookies instead.</p><div class="pair"><img src="assets/img/board/s2.jpg" alt="Storyboard: pressing the cash" loading="lazy"><img src="assets/img/board/s4.jpg" alt="Storyboard: just cookies" loading="lazy"></div></div>
+      <div><div class="num">Act II</div><h4>First twist</h4><p>In the car, Sophie opens the tin and finds earrings under the parchment.</p><div class="pair"><img src="assets/img/board/s6b.jpg" alt="Storyboard: earrings under parchment" loading="lazy"><img src="assets/img/board/s7.jpg" alt="Storyboard: the mirror" loading="lazy"></div></div>
+      <div><div class="num">Act III</div><h4>Second twist</h4><p>Grandma opens an armoire stacked with tins, each tagged with a family member&rsquo;s name.</p><div class="pair"><img src="assets/img/board/s9.jpg" alt="Storyboard: the armoire" loading="lazy"><img src="assets/img/board/s10a.jpg" alt="Storyboard: tin labeled Daughter" loading="lazy"></div></div>
+      <div><div class="num">Act IV</div><h4>Christmas morning</h4><p>The family wears the gifts; Grandma and Sophie share matching bow earrings.</p><div class="pair"><img src="assets/img/board/s12a.jpg" alt="Storyboard: Mom" loading="lazy"><img src="assets/img/board/s12e.jpg" alt="Storyboard: cheek to cheek" loading="lazy"></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:64px;align-items:start">
+      <div>
+        <h3 class="display">Character &amp; color control</h3>
+        <p>Each character sheet is the main reference in every shot where that character appears, which keeps faces and wardrobe consistent across generations. One grade (lower contrast, lifted blacks, a slight blush, softer blues) was applied to all 20 storyboard stills.</p>
+        <div class="grid g2" style="margin-top:16px;gap:8px">
+          <img src="assets/img/board/grandma-sheet.jpg" alt="Grandma character sheet" loading="lazy">
+          <img src="assets/img/board/sophie-sheet.jpg" alt="Sophie character sheet" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h3 class="display">Tracked revisions</h3>
+        <p>Every change is logged against a take ID, so the team always knows which version is current and why it changed.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Shot</th><th>Take before</th><th>Change</th><th>Take after</th></tr></thead>
+            <tbody>
+              <tr><td>S1</td><td><code>SC-261107-021</code></td><td>Earring replaced</td><td><code>SC-261107-032</code></td></tr>
+              <tr><td>S2</td><td><code>SC-261107-029</code></td><td>Earring replaced</td><td><code>SC-261107-033</code></td></tr>
+              <tr><td>S3</td><td><code>SC-261107-023</code></td><td>Earring replaced</td><td><code>SC-261107-034</code></td></tr>
+              <tr><td>S4</td><td><code>SC-261107-024</code></td><td>Earring replaced</td><td><code>SC-261107-035</code></td></tr>
+              <tr><td>S8</td><td><code>SC-261107-025</code></td><td>Earring replaced</td><td><code>SC-261107-036</code></td></tr>
+              <tr><td>S9</td><td><code>SC-261107-013</code></td><td>Earring replaced</td><td><code>SC-261107-037</code></td></tr>
+              <tr><td>S11</td><td><code>SC-261107-030</code></td><td>Earring replaced</td><td><code>SC-261107-038</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 2: PREENA -->
+<section id="preena" class="dark-band">
+  <div class="wrap">
+    <div class="kicker">Case study 02 &middot; Tool building</div>
+    <h2 class="display">Preena: an AI production pipeline</h2>
+    <p class="dek">I built Preena to solve a production problem: AI images can change important product details, and stores need images that match the real piece.</p>
+    <div class="pipe">
+      <div><small>Input</small>Product photos + brand guide</div>
+      <div><small>Structure</small>Gemini creates structured product details</div>
+      <div><small>Prompts</small>Listing copy + image prompts</div>
+      <div><small>Generate</small>Product + on-model images</div>
+      <div class="qc"><small>Human QC</small>Check size, metal, stones and fit; select or request fixes</div>
+      <div><small>Deliver</small>Approved files + Shopify-ready export</div>
+    </div>
+    <div class="grid g3">
+      <figure><img src="assets/img/preena-demo-take-hd.jpg" alt="Preena phone-to-desktop capture" loading="lazy"><figcaption class="cap">Capture &middot; phone-to-desktop product photos</figcaption></figure>
+      <figure><img src="assets/img/preena-demo-generate-hd.jpg" alt="Preena product details and generated listing" loading="lazy"><figcaption class="cap">Generate &middot; structured specs, copy and SEO tags</figcaption></figure>
+      <figure><img src="assets/img/preena-demo-export-hd.jpg" alt="Preena edit and export screen" loading="lazy"><figcaption class="cap">Review &amp; export &middot; Shopify CSV</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><b>Technology</b><span>Python and Flask, Gemini through Vertex AI, Cloudinary.</span></div>
+      <div><b>Records</b><span>Google Sheets records and Shopify-ready export files.</span></div>
+      <div><b>Standard</b><span>A person reviews every image for size, metal, stones and fit before delivery.</span></div>
+      <div><b>My role</b><span>Founder: product vision, workflow design and creative direction. Turned early market testing into a recurring paid client.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 3: VERSIONING -->
+<section id="versioning">
+  <div class="wrap">
+    <div class="kicker">Case study 03 &middot; Forme Studio &middot; Sculptural Flow</div>
+    <h2 class="display">One campaign, every format</h2>
+    <p class="dek">A single visual direction carried from the hero film into feed, Story, web, product page, email and display sizes.</p>
+    <div class="film" style="margin-top:32px">
+      <video controls playsinline muted loop preload="none" poster="assets/video/hero-jewelry.jpg" src="assets/video/hero-jewelry.mp4" aria-label="Sculptural Flow campaign film"></video>
+    </div>
+    <p class="cap">Hero film &middot; 16:9</p>
+    <div class="grid g2" style="margin-top:28px">
+      <figure><img src="assets/img/ecosystem-1.jpg" alt="Feed, Story, PDP and web hero layouts" loading="lazy"><figcaption class="cap">Feed 4:5 &middot; Story 9:16 &middot; PDP &middot; Web hero</figcaption></figure>
+      <figure><img src="assets/img/ecosystem-2.jpg" alt="Email and display ad layouts" loading="lazy"><figcaption class="cap">Email 600 px &middot; 1:1 &middot; 300&times;250 &middot; 728&times;90 &middot; 320&times;50</figcaption></figure>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:14px">Email and ad units are layout studies built from the campaign assets.</p>
+  </div>
+</section>
+
+<!-- SHOOTS -->
+<section id="shoots">
+  <div class="wrap">
+    <div class="kicker">Production &middot; Doty Chou Objects</div>
+    <h2 class="display">Scoping, budgeting and running shoots</h2>
+    <div class="grid g2" style="margin-top:28px;align-items:start">
+      <div>
+        <div class="facts" style="margin-top:0">
+          <div><b>Scope &amp; budget</b><span>Request and compare vendor quotes, negotiate photographer and model rates, and manage shoot budgets and schedules.</span></div>
+          <div><b>Pre-production</b><span>Briefs, moodboards and shot lists; coordinate photographers, models and vendors.</span></div>
+          <div><b>Review &amp; delivery</b><span>Image selection, retouching notes and final files for web, social and print.</span></div>
+          <div><b>Earlier</b><span>Five years as a project manager in architecture on luxury brand retail stores for Balenciaga, and on stores for Mecca Cosmetics Australia, Fabletics and Bonobos.</span></div>
+        </div>
+      </div>
+      <div class="grid g2" style="gap:8px">
+        <img src="assets/img/doty-hero.jpg" alt="Doty Chou Objects glass sphere jewelry" loading="lazy" style="grid-column:1/-1">
+        <img src="assets/img/doty-sphere.jpg" alt="Glass sphere drop earring" loading="lazy">
+        <img src="assets/img/doty-cube.jpg" alt="Concrete cube necklace" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIBLE AI -->
+<section id="responsible-ai">
+  <div class="wrap">
+    <div class="kicker">Standards</div>
+    <h2 class="display">Responsible AI in production</h2>
+    <div class="principles">
+      <div><b>Disclose</b>State clearly which scenes and people are AI-generated.</div>
+      <div><b>Check against the real product</b>Review every asset against product references for size, metal, color and finish.</div>
+      <div><b>Fix critical details without AI</b>When generation keeps changing a product, place the real product from a brand photo at the planned size.</div>
+      <div><b>No real-person likeness</b>Build characters from generated portraits or brand-owned model photos, and keep usage rights clear.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <div class="display" style="margin:10px 0 20px">Let&rsquo;s talk</div>
+    <p>Email <a href="mailto:doty1021@gmail.com">doty1021@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dorothy-chou-447344b1/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://dorothy-c-creative.netlify.app/" target="_blank" rel="noopener">Full portfolio</a></p>
+    <p class="muted" style="margin-top:24px;font-size:13px">&copy; 2026 Dorothy Chou</p>
+  </div>
+</footer>
+</body>
+</html>
