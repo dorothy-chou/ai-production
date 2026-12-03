@@ -37,6 +37,29 @@ figure img{width:100%}
 .facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .facts b{font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .num{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:22px}
+
+/* workflow diagram */
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;position:relative}
+.wf-phase{background:var(--card);border:1px solid var(--line);padding:20px 18px 18px;position:relative}
+.wf-phase:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:14px;height:14px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:2}
+.wf-phase:nth-child(2){background:var(--green);color:#f1ece2;border-color:var(--green)}
+.wf-head{display:flex;flex-direction:column;gap:2px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.wf-phase:nth-child(2) .wf-head{border-color:rgba(241,236,226,.25)}
+.wf-pn{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.wf-name{font-family:"Barlow Condensed";font-weight:600;font-size:26px;text-transform:uppercase;line-height:1}
+.wf-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;opacity:.85}
+.wf ol{list-style:none;position:relative}
+.wf ol::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;border-left:1.5px dashed var(--gold);opacity:.6}
+.wf-step{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:10px 0;position:relative}
+.wf-ic{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.wf-phase:nth-child(2) .wf-ic{background:var(--green)}
+.wf-ic svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wf-n{font-family:"Cormorant Garamond";font-style:italic;color:var(--gold);font-size:15px;line-height:1}
+.wf-step b{font-weight:500;font-size:16px;line-height:1.25}
+.wf-t{font-size:13.5px;line-height:1.45;opacity:.8}
+.wf-loop{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;letter-spacing:.04em;color:var(--gold)}
+.wf-loop svg{width:56px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;transform:scaleY(-1)}
+@media (max-width:900px){.wf{grid-template-columns:1fr;gap:26px}.wf-phase:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(135deg)}}
 /* header */
 header{padding:22px 0;position:sticky;top:0;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -176,17 +199,11 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     </div>
 
     <h3 class="display" style="margin-top:64px">Production workflow</h3>
-    <ol class="steps">
-      <li><span><b>Brief</b> &middot; reference structure, product, story and brand requirements</span></li>
-      <li><span><b>Storyboard</b> &middot; story, pacing and product moments before any images</span></li>
-      <li><span><b>References</b> &middot; product photos, dimensions, character sheets, styling</span></li>
-      <li><span><b>AI stills</b> &middot; set up each shot, generate options, select a take</span></li>
-      <li><span><b>Review</b> &middot; each shot marked OK or needs changes, with notes</span></li>
-      <li><span><b>Fix</b> &middot; rework only flagged shots and keep earlier versions</span></li>
-      <li><span><b>Video test</b> &middot; check motion and jewelry at 720p before final clips</span></li>
-      <li><span><b>Edit</b> &middot; clips, voiceover, captions, music and color</span></li>
-      <li><span><b>Delivery</b> &middot; Reels, carousels, captions and scheduling files</span></li>
-    </ol>
+    <div class="wf">
+      <div class="wf-phase"><div class="wf-head"><span class="wf-pn">Phase 1</span><span class="wf-name">Pre-production</span><span class="wf-sub">Plan before generating anything</span></div><ol><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="wf-n">01</span><b>Brief</b><span class="wf-t">Product, story and brand requirements</span></li><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></span><span class="wf-n">02</span><b>Storyboard</b><span class="wf-t">Pacing and product moments, shot by shot</span></li><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M18 4l2 2-2 2"/></svg></span><span class="wf-n">03</span><b>References</b><span class="wf-t">Product photos, dimensions, character sheets</span></li></ol></div>
+      <div class="wf-phase"><div class="wf-head"><span class="wf-pn">Phase 2</span><span class="wf-name">Production</span><span class="wf-sub">Generate, review, fix: repeat until right</span></div><ol><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/><path d="M17 2l.6 1.6L19 4l-1.4.4L17 6l-.6-1.6L15 4l1.4-.4z"/></svg></span><span class="wf-n">04</span><b>AI stills</b><span class="wf-t">Set up each shot and select a take</span></li><li class="wf-step loop"><span class="wf-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3M8.5 11l1.8 1.8L14 9"/></svg></span><span class="wf-n">05</span><b>Review</b><span class="wf-t">Each shot: OK or needs changes, with notes</span></li><li class="wf-step loop"><span class="wf-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="wf-n">06</span><b>Fix</b><span class="wf-t">Rework only flagged shots; keep versions</span></li></ol><div class="wf-loop"><svg viewBox="0 0 120 24"><path d="M110 4 C110 20 10 20 10 6" /><path d="M5 10l5-5 5 5"/></svg><span>Review &amp; fix loop until every shot passes</span></div></div>
+      <div class="wf-phase"><div class="wf-head"><span class="wf-pn">Phase 3</span><span class="wf-name">Post-production</span><span class="wf-sub">Test, finish and ship</span></div><ol><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="wf-n">07</span><b>Video test</b><span class="wf-t">Check motion and jewelry at 720p</span></li><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></span><span class="wf-n">08</span><b>Edit</b><span class="wf-t">Clips, voiceover, captions, music, color</span></li><li class="wf-step "><span class="wf-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></span><span class="wf-n">09</span><b>Delivery</b><span class="wf-t">Reels, carousels, captions, schedule</span></li></ol></div>
+    </div>
 
     <h3 class="display" style="margin-top:64px">The story in four acts</h3>
     <p class="muted">Round 4 storyboard, approved before video. In the final cut, the opening became a hug and the Christmas-morning shots were left out.</p>
