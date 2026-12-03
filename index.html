@@ -84,6 +84,17 @@ figure img{width:100%}
 .models{margin-top:12px;gap:12px}
 .models img{aspect-ratio:4/5;object-fit:cover;width:100%}
 @media (max-width:900px){.budget{grid-template-columns:1fr}}
+
+/* glass sphere gallery */
+.gs-head{margin-top:44px;margin-bottom:12px}
+.gs-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:10px}
+.gs-grid figure{overflow:hidden}
+.gs-grid img{width:100%;height:100%;object-fit:cover}
+.gs-a{grid-row:span 2}
+.gs-b,.gs-c,.gs-d,.gs-e{aspect-ratio:1/1}
+.gs-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.gs-products img{aspect-ratio:1/1;object-fit:cover;width:100%}
+@media (max-width:700px){.gs-grid{grid-template-columns:1fr 1fr}.gs-a{grid-column:1/-1;grid-row:auto;aspect-ratio:4/5}.gs-products{grid-template-columns:1fr 1fr}}
 /* header */
 header{padding:22px 0;position:sticky;top:0;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -352,8 +363,21 @@ footer .display{font-size:clamp(44px,8vw,96px)}
       <div><div class="num">03</div><h3 class="display">Review &amp; delivery</h3><p>Image selection, retouching notes and final files for web, social and print.</p></div>
     </div>
 
-    <figure style="margin-top:40px"><img src="assets/img/doty-hero.jpg" alt="Doty Chou Objects glass sphere jewelry still life" loading="lazy" style="width:100%"><figcaption class="cap">Still life &middot; Glass Sphere collection</figcaption></figure>
-    <div class="grid g3 models"><figure><img src="assets/img/doty-model-sphere-portrait.jpg" alt="Glass Sphere · necklace" loading="lazy"><figcaption class="cap">Glass Sphere · necklace</figcaption></figure><figure><img src="assets/img/doty-model-cube-choker.jpg" alt="Classic Grey · cube necklace" loading="lazy"><figcaption class="cap">Classic Grey · cube necklace</figcaption></figure><figure><img src="assets/img/doty-model-sphere-earring.jpg" alt="Glass Sphere · drop earring" loading="lazy"><figcaption class="cap">Glass Sphere · drop earring</figcaption></figure><figure><img src="assets/img/doty-model-circle-black.jpg" alt="Classic Black · circle earring" loading="lazy"><figcaption class="cap">Classic Black · circle earring</figcaption></figure><figure><img src="assets/img/doty-model-artisan-grey.jpg" alt="Classic Grey · drop earring" loading="lazy"><figcaption class="cap">Classic Grey · drop earring</figcaption></figure><figure><img src="assets/img/doty-model-semi-circle-black.jpg" alt="Classic Black · semi-circle earring" loading="lazy"><figcaption class="cap">Classic Black · semi-circle earring</figcaption></figure></div>
+    <div class="gs-head"><span class="kicker">Glass Sphere collection &middot; concrete, glass and 24k gold foil</span></div>
+    <div class="gs-grid">
+      <figure class="gs-a"><img src="assets/img/gs-portrait-sun.jpg" alt="Model in sunlight wearing the Glass Sphere necklace and drop earrings" loading="lazy"></figure>
+      <figure class="gs-b"><img src="assets/img/gs-white-blazer.jpg" alt="Model in a white blazer wearing a glass sphere pendant" loading="lazy"></figure>
+      <figure class="gs-c"><img src="assets/img/gs-drop-ear.jpg" alt="Glass sphere threader earring worn on the ear" loading="lazy"></figure>
+      <figure class="gs-d"><img src="assets/img/gs-portrait-wall.jpg" alt="Portrait with a Glass Sphere pendant against a concrete wall" loading="lazy"></figure>
+      <figure class="gs-e"><img src="assets/img/gs-full-look.jpg" alt="Full-length look with Glass Sphere jewelry" loading="lazy"></figure>
+    </div>
+    <div class="gs-products">
+      <figure><img src="assets/img/gs-necklace-macro.jpg" alt="Macro of glass spheres with gold foil" loading="lazy"></figure>
+      <figure><img src="assets/img/gs-earrings-macro.jpg" alt="Glass sphere hoop earrings" loading="lazy"></figure>
+      <figure><img src="assets/img/gs-necklace-flat.jpg" alt="Glass Sphere necklace flat lay" loading="lazy"></figure>
+      <figure><img src="assets/img/gs-packaging.jpg" alt="Doty Chou Objects packaging" loading="lazy"></figure>
+    </div>
+    <p class="cap" style="margin-top:10px">Model, detail, product and packaging shots from one launch, delivered for web, social and print.</p>
     <p class="muted" style="margin-top:28px;font-size:14px">Earlier: five years as a project manager in architecture on luxury brand retail stores for Balenciaga, and on stores for Mecca Cosmetics Australia, Fabletics and Bonobos.</p>
   </div>
 </section>
