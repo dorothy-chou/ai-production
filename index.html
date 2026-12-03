@@ -61,6 +61,13 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .playbtn svg{width:30px;height:30px;margin-left:5px;fill:#fff}
 .playlabel{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 .film.playing .playbtn,.film.playing .playlabel{display:none}
+.motion{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.motion .film video{aspect-ratio:9/16;width:100%;object-fit:cover;background:#f4f2ee}
+.motion .playbtn{width:60px;height:60px}.motion .playbtn svg{width:22px;height:22px}
+.motion .playbtn{top:84%}.motion .playlabel{display:none}
+.motion figcaption{font-size:14px;margin-top:10px}.motion figcaption b{display:block;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+@media (max-width:900px){.motion{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .film video{width:100%;height:auto}
 .vert{max-width:420px}
 .film.vert video{aspect-ratio:9/16;object-fit:cover;background:#111}
@@ -240,6 +247,11 @@ footer .display{font-size:clamp(44px,8vw,96px)}
       <figure><img src="assets/img/how-2-generate.jpg" alt="Preena generating studio and on-model photos with the brand guide applied" loading="lazy"><figcaption class="cap">02 &middot; Generate: photos and copy, brand guide applied</figcaption></figure>
       <figure><img src="assets/img/how-3-review.jpg" alt="Finished listing with photos, title, price, description and tags ready to review" loading="lazy"><figcaption class="cap">03 &middot; Review and edit inline, then publish</figcaption></figure>
       <figure><img src="assets/img/how-4-store.jpg" alt="The listing live on a Shopify store page" loading="lazy"><figcaption class="cap">04 &middot; Live on the Shopify store</figcaption></figure>
+    </div>
+    <h3 class="display" style="margin-top:56px">Motion graphics</h3>
+    <p class="muted">Vertical product and service films I designed and edited to explain Preena on social: typography, UI motion and product imagery, about 30 seconds each.</p>
+    <div class="motion">
+      <figure><div class="film"><video playsinline preload="none" poster="assets/video/why-preena.jpg" src="assets/video/why-preena.mp4" aria-label="Why Preena"></video><button class="playbtn" type="button" aria-label="Play Why Preena"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play</span></div><figcaption><b>Product</b>From a phone photo to a listing ready to sell, 38s</figcaption></figure><figure><div class="film"><video playsinline preload="none" poster="assets/video/svc-service-why.jpg" src="assets/video/svc-service-why.mp4" aria-label="Listing photo service"></video><button class="playbtn" type="button" aria-label="Play Listing photo service"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play</span></div><figcaption><b>Listing photos</b>Every photo ready to sell, checked by people, 30s</figcaption></figure><figure><div class="film"><video playsinline preload="none" poster="assets/video/svc-creative.jpg" src="assets/video/svc-creative.mp4" aria-label="Creative direction service"></video><button class="playbtn" type="button" aria-label="Play Creative direction service"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play</span></div><figcaption><b>Creative direction</b>Choose a direction, we refine it, 31s</figcaption></figure><figure><div class="film"><video playsinline preload="none" poster="assets/video/svc-website.jpg" src="assets/video/svc-website.mp4" aria-label="Website service"></video><button class="playbtn" type="button" aria-label="Play Website service"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play</span></div><figcaption><b>Website</b>A new storefront, designed with you, 31s</figcaption></figure>
     </div>
     <div class="facts">
       <div><b>Technology</b><span>Python and Flask, Gemini through Vertex AI, Cloudinary.</span></div>
