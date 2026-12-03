@@ -60,6 +60,30 @@ figure img{width:100%}
 .wf-loop{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;letter-spacing:.04em;color:var(--gold)}
 .wf-loop svg{width:56px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;transform:scaleY(-1)}
 @media (max-width:900px){.wf{grid-template-columns:1fr;gap:26px}.wf-phase:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(135deg)}}
+
+/* budget */
+.budget{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:32px;align-items:stretch}
+.rates{display:grid;grid-template-columns:1fr;gap:10px}
+.rate{background:var(--card);border:1px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px}
+.rate-l{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.rate strong{font-family:"Barlow Condensed";font-weight:600;font-size:34px;line-height:1;grid-row:span 2;align-self:center}
+.rate-u{font-size:13px;color:var(--muted)}
+.bud-card{background:var(--green);color:#f1ece2;padding:22px 24px}
+.bud-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bud-total{font-family:"Barlow Condensed";font-weight:600;font-size:52px;line-height:1}
+.bar{display:flex;height:18px;margin:18px 0 14px;border-radius:2px;overflow:hidden}
+.bar .b1{background:var(--gold)}.bar .b2{background:#e9dcc0}
+.bud-rows div{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(241,236,226,.2);font-size:15px}
+.bud-rows b{margin-left:auto;font-weight:500}
+.bud-rows i{width:12px;height:12px;display:inline-block}
+.bud-rows .d1{background:var(--gold)}.bud-rows .d2{background:#e9dcc0}
+.bud-note{font-size:13px;opacity:.75;margin-top:14px}
+.shoot-facts{margin-top:36px}
+.shoot-facts h3{font-size:24px;margin:4px 0 6px}
+.shoot-facts p{font-size:15px;color:#4a443d}
+.models{margin-top:12px;gap:12px}
+.models img{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media (max-width:900px){.budget{grid-template-columns:1fr}}
 /* header */
 header{padding:22px 0;position:sticky;top:0;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -303,21 +327,34 @@ footer .display{font-size:clamp(44px,8vw,96px)}
   <div class="wrap">
     <div class="kicker">Production &middot; Doty Chou Objects</div>
     <h2 class="display">Scoping, budgeting and running shoots</h2>
-    <div class="grid g2" style="margin-top:28px;align-items:start">
-      <div>
-        <div class="facts" style="margin-top:0">
-          <div><b>Scope &amp; budget</b><span>Request and compare vendor quotes, negotiate photographer and model rates, and manage shoot budgets and schedules.</span></div>
-          <div><b>Pre-production</b><span>Briefs, moodboards and shot lists; coordinate photographers, models and vendors.</span></div>
-          <div><b>Review &amp; delivery</b><span>Image selection, retouching notes and final files for web, social and print.</span></div>
-          <div><b>Earlier</b><span>Five years as a project manager in architecture on luxury brand retail stores for Balenciaga, and on stores for Mecca Cosmetics Australia, Fabletics and Bonobos.</span></div>
-        </div>
+    <p class="dek">I plan each launch shoot like a production: scope the looks, compare quotes, set the budget, then run the day and deliver the files.</p>
+
+    <div class="budget">
+      <div class="rates">
+        <div class="rate"><span class="rate-l">Photographer</span><strong>$400</strong><span class="rate-u">per hour</span></div>
+        <div class="rate"><span class="rate-l">Model</span><strong>$50</strong><span class="rate-u">per hour</span></div>
+        <div class="rate"><span class="rate-l">Vendor quotes</span><strong>Compared</strong><span class="rate-u">before every booking</span></div>
       </div>
-      <div class="grid g2" style="gap:8px">
-        <img src="assets/img/doty-hero.jpg" alt="Doty Chou Objects glass sphere jewelry" loading="lazy" style="grid-column:1/-1">
-        <img src="assets/img/doty-sphere.jpg" alt="Glass sphere drop earring" loading="lazy">
-        <img src="assets/img/doty-cube.jpg" alt="Concrete cube necklace" loading="lazy">
+      <div class="bud-card">
+        <div class="bud-head"><span class="kicker" style="color:var(--gold)">Sample half-day shoot &middot; 4 hours</span><span class="bud-total">$1,800</span></div>
+        <div class="bar"><span style="width:88.9%" class="b1"></span><span style="width:11.1%" class="b2"></span></div>
+        <div class="bud-rows">
+          <div><i class="d1"></i>Photographer &middot; 4 h &times; $400<b>$1,600</b></div>
+          <div><i class="d2"></i>Model &middot; 4 h &times; $50<b>$200</b></div>
+        </div>
+        <p class="bud-note">Illustrative budget using my negotiated rates. Every shoot is scoped by number of looks and hours before booking, and tracked against this budget through delivery.</p>
       </div>
     </div>
+
+    <div class="grid g3 shoot-facts">
+      <div><div class="num">01</div><h3 class="display">Scope &amp; budget</h3><p>Request and compare vendor quotes, negotiate photographer and model rates, and manage shoot budgets and schedules.</p></div>
+      <div><div class="num">02</div><h3 class="display">Pre-production</h3><p>Briefs, moodboards and shot lists; coordinate photographers, models and vendors.</p></div>
+      <div><div class="num">03</div><h3 class="display">Review &amp; delivery</h3><p>Image selection, retouching notes and final files for web, social and print.</p></div>
+    </div>
+
+    <figure style="margin-top:40px"><img src="assets/img/doty-hero.jpg" alt="Doty Chou Objects glass sphere jewelry still life" loading="lazy" style="width:100%"><figcaption class="cap">Still life &middot; Glass Sphere collection</figcaption></figure>
+    <div class="grid g3 models"><figure><img src="assets/img/doty-model-sphere-portrait.jpg" alt="Glass Sphere · necklace" loading="lazy"><figcaption class="cap">Glass Sphere · necklace</figcaption></figure><figure><img src="assets/img/doty-model-cube-choker.jpg" alt="Classic Grey · cube necklace" loading="lazy"><figcaption class="cap">Classic Grey · cube necklace</figcaption></figure><figure><img src="assets/img/doty-model-sphere-earring.jpg" alt="Glass Sphere · drop earring" loading="lazy"><figcaption class="cap">Glass Sphere · drop earring</figcaption></figure><figure><img src="assets/img/doty-model-circle-black.jpg" alt="Classic Black · circle earring" loading="lazy"><figcaption class="cap">Classic Black · circle earring</figcaption></figure><figure><img src="assets/img/doty-model-artisan-grey.jpg" alt="Classic Grey · drop earring" loading="lazy"><figcaption class="cap">Classic Grey · drop earring</figcaption></figure><figure><img src="assets/img/doty-model-semi-circle-black.jpg" alt="Classic Black · semi-circle earring" loading="lazy"><figcaption class="cap">Classic Black · semi-circle earring</figcaption></figure></div>
+    <p class="muted" style="margin-top:28px;font-size:14px">Earlier: five years as a project manager in architecture on luxury brand retail stores for Balenciaga, and on stores for Mecca Cosmetics Australia, Fabletics and Bonobos.</p>
   </div>
 </section>
 
