@@ -56,6 +56,11 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-
 .btn.dark{background:var(--ink);color:var(--paper)}
 /* media */
 .film{position:relative;background:#111}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(20,18,16,.55);backdrop-filter:blur(4px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.playbtn:hover{transform:translate(-50%,-50%) scale(1.06);background:rgba(20,18,16,.75)}
+.playbtn svg{width:30px;height:30px;margin-left:5px;fill:#fff}
+.playlabel{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.film.playing .playbtn,.film.playing .playlabel{display:none}
 .film video{width:100%;height:auto}
 .vert{max-width:420px}
 .film.vert video{aspect-ratio:9/16;object-fit:cover;background:#111}
@@ -150,7 +155,8 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     <p class="dek">A 30-second AI film, produced like a live-action shoot: brief, storyboard, references, reviews, tests and delivery.</p>
     <div class="grid g2" style="margin-top:36px;align-items:start">
       <div class="film vert">
-        <video controls playsinline preload="none" poster="assets/img/grandma-poster.jpg" src="assets/video/grandma-reel-nov30.mp4" aria-label="The Grandma Series, finished 30-second film"></video>
+        <video playsinline preload="none" poster="assets/img/grandma-poster.jpg" src="assets/video/grandma-reel-nov30.mp4" aria-label="The Grandma Series, finished 30-second film"></video>
+        <button class="playbtn" type="button" aria-label="Play the Grandma Series film"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play film &middot; 30 sec</span>
       </div>
       <div>
         <div class="facts" style="margin-top:0">
@@ -251,7 +257,8 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     <h2 class="display">One campaign, every format</h2>
     <p class="dek">A single visual direction carried from the hero film into feed, Story, web, product page, email and display sizes.</p>
     <div class="film" style="margin-top:32px">
-      <video controls playsinline muted loop preload="none" poster="assets/video/hero-jewelry.jpg" src="assets/video/hero-jewelry.mp4" aria-label="Sculptural Flow campaign film"></video>
+      <video playsinline loop preload="none" poster="assets/video/hero-jewelry.jpg" src="assets/video/hero-jewelry.mp4" aria-label="Sculptural Flow campaign film"></video>
+      <button class="playbtn" type="button" aria-label="Play the Sculptural Flow film"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play film</span>
     </div>
     <p class="cap">Hero film &middot; 16:9</p>
     <div class="grid g2" style="margin-top:28px">
@@ -308,5 +315,14 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     <p class="muted" style="margin-top:24px;font-size:13px">&copy; 2026 Dorothy Chou</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.film').forEach(function(f){
+  var v=f.querySelector('video'),b=f.querySelector('.playbtn');
+  if(!v||!b)return;
+  function start(){v.muted=false;v.controls=true;f.classList.add('playing');var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});}
+  b.addEventListener('click',start);
+  v.addEventListener('ended',function(){f.classList.remove('playing');v.controls=false;});
+});
+</script>
 </body>
 </html>
