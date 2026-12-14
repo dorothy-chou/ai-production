@@ -97,6 +97,25 @@ figure img{width:100%}
 .gs-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .gs-products img{aspect-ratio:1/1;object-fit:cover;width:100%}
 @media (max-width:700px){.gs-grid{grid-template-columns:1fr 1fr}.gs-a{grid-column:1/-1;grid-row:auto;aspect-ratio:4/5}.gs-products{grid-template-columns:1fr 1fr}}
+/* ops systems */
+.sys-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.sys-stats>div{background:var(--card);padding:18px;min-width:0}
+.sys-stats strong{display:block;font-family:"Barlow Condensed";font-weight:600;font-size:38px;line-height:1}
+.sys-stats span{font-size:13px;color:var(--muted)}
+.pipe2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;counter-reset:p}
+.pipe2>div{border-top:2px solid var(--gold);padding:14px 2px 0;min-width:0}
+.pipe2 small{font-family:"Cormorant Garamond";font-style:italic;color:var(--gold);font-size:18px}
+.pipe2 b{display:block;font-weight:500;margin:2px 0 4px}
+.pipe2 p{font-size:14.5px;color:#4a443d}
+.alerts{margin-top:36px;overflow-x:auto}
+.alerts table{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line)}
+.alerts th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f1ece2;background:var(--green);padding:10px 14px}
+.alerts td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:2px;background:#f3e3c4;margin:0 4px 4px 0}
+.tag.r{background:#f2d6cf}
+.sys-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+@media (max-width:900px){.sys-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe2{grid-template-columns:1fr 1fr}.sys-two{grid-template-columns:1fr}}
+@media (max-width:520px){.pipe2{grid-template-columns:1fr}}
 /* header */
 header{padding:22px 0;position:sticky;top:0;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -198,7 +217,7 @@ footer .display{font-size:clamp(44px,8vw,96px)}
 <header>
   <div class="wrap">
     <a class="logo" href="./">Dorothy Chou</a>
-    <nav><a href="#process">Creative process</a><a href="#launch">Launch planning</a><a href="#budget">Budget</a><a href="#production">Photo &amp; video</a><a href="#holiday">Holiday campaign</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#process">Creative process</a><a href="#launch">Launch planning</a><a href="#budget">Budget</a><a href="#systems">Ops systems</a><a href="#production">Photo &amp; video</a><a href="#holiday">Holiday campaign</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -229,7 +248,7 @@ footer .display{font-size:clamp(44px,8vw,96px)}
       <div><small>02</small><b>Scoped</b><p>Looks, formats and hours set before anything is booked; vendor quotes compared.</p></div>
       <div><small>03</small><b>Scheduled</b><p>Milestones planned backward from the launch date, with dependencies flagged early.</p></div>
       <div><small>04</small><b>Produced</b><p>Briefs, moodboards and shot lists; photographers, models and vendors coordinated on set.</p></div>
-      <div><small>05</small><b>Reviewed</b><p>Image selection and retouching notes, with every revision tracked so the current version is always clear.</p></div>
+      <div><small>05</small><b>Reviewed</b><p>Image selection and review rounds, with every revision tracked so the current version is always clear.</p></div>
       <div><small>06</small><b>Delivered</b><p>Final files and asset versions for web, social, email and print.</p></div>
     </div>
   </div>
@@ -243,7 +262,7 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     <div class="back">
       <div><small>Stage 1</small><b>Product</b><p>Collection design and production of the pieces.</p></div>
       <div><small>Stage 2</small><b>Pre-production</b><p>Shoot scope, budget, vendor quotes, briefs and shot lists.</p></div>
-      <div><small>Stage 3</small><b>Photo &amp; video</b><p>Shoot day, then image selection and retouching notes.</p></div>
+      <div><small>Stage 3</small><b>Photo &amp; video</b><p>Shoot day, then image selection and review.</p></div>
       <div><small>Stage 4</small><b>Packaging &amp; print</b><p>Boxes, gift bag, cards and display card, designed in one visual language.</p></div>
       <div><small>Launch</small><b>Asset delivery</b><p>Final files for web, social and print, ready for the launch date.</p></div>
     </div>
@@ -275,9 +294,47 @@ footer .display{font-size:clamp(44px,8vw,96px)}
   </div>
 </section>
 
+<section id="systems">
+  <div class="wrap">
+    <div class="kicker">04 &middot; Operations systems &middot; built with AI</div>
+    <h2 class="display">From order data to a reorder plan</h2>
+    <p class="dek">For Forme Studio, my wholesale jewelry line, I used Claude Code to build a planning system that turns raw marketplace orders into a clear answer: what to reorder, how many, and by when.</p>
+    <div class="sys-stats">
+      <div><strong>42</strong><span>day supplier lead time built into every reorder</span></div>
+      <div><strong>60</strong><span>days of stock each reorder covers</span></div>
+      <div><strong>90%</strong><span>service level target, adjustable</span></div>
+      <div><strong>6</strong><span>steps from raw export to supplier order sheet</span></div>
+    </div>
+    <div class="pipe2">
+      <div><small>01</small><b>Pull</b><p>Order lines and inventory exported from the Faire brand portal.</p></div>
+      <div><small>02</small><b>Clean</b><p>Canceled orders removed, one-off bulk orders capped, new launches measured from their launch date.</p></div>
+      <div><small>03</small><b>Forecast</b><p>Monthly sales rate and weekly variability for every item.</p></div>
+      <div><small>04</small><b>Plan</b><p>Safety stock, reorder point and quantity to buy, from the lead time, 60 days of cover and a 90% service level.</p></div>
+      <div><small>05</small><b>Flag</b><p>Plain-language alerts on every row, so the next action is obvious.</p></div>
+      <div><small>06</small><b>Hand off</b><p>A supplier order sheet with product photo, size and quantity. Settings sit in yellow cells anyone can change.</p></div>
+    </div>
+    <div class="alerts">
+      <table>
+        <thead><tr><th>Alert</th><th>What it means</th><th>Next action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag r">Oversold &ndash; backorder</span></td><td>More pieces sold than are on hand</td><td>Reorder now</td></tr>
+          <tr><td><span class="tag r">Out of stock, listing live</span></td><td>Buyers can still see the item but cannot get it; back-in-stock requests counted</td><td>Reorder now</td></tr>
+          <tr><td><span class="tag">Untracked &ndash; count stock</span></td><td>The marketplace shows it as always in stock, so sell-outs stay hidden</td><td>Count, then plan</td></tr>
+          <tr><td><span class="tag">Includes bulk order</span></td><td>A one-time large order that would inflate the forecast</td><td>Capped in the forecast</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Alert types the plan raises on each item</p>
+    </div>
+    <div class="sys-two">
+      <div class="card"><h3 class="display">Weekly fulfillment view</h3><p>A second sheet groups every open order by jewelry piece, with photos: what each order needs, plus 3 spare pieces per item for defects, minus stock on hand, equals what to order.</p></div>
+      <div class="card"><h3 class="display">Why it matters for creative ops</h3><p>The same habit I bring to creative work: get the real data, set clear rules, flag what needs a decision, and hand people a view they can act on without asking me.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="production">
   <div class="wrap">
-    <div class="kicker">04 &middot; Photo &amp; video production</div>
+    <div class="kicker">05 &middot; Photo &amp; video production</div>
     <h2 class="display">Pre-production to asset management</h2>
     <p class="dek">Glass Sphere collection: concrete, glass and 24k gold foil. Model, detail, product and packaging shots from one launch, delivered for web, social and print.</p>
     <div class="gs-hero" style="margin-top:28px"><img src="../assets/img/gs-hero.jpg" alt="Glass Sphere collection campaign image" loading="lazy"></div>
@@ -296,24 +353,24 @@ footer .display{font-size:clamp(44px,8vw,96px)}
     </div>
     <ol class="steps" style="margin-top:32px">
       <li><span><b>Pre-production.</b> Briefs, moodboards and shot lists; photographers, models and vendors booked and coordinated.</span></li>
-      <li><span><b>Production.</b> On-set direction across model, detail, product and packaging shots.</span></li>
-      <li><span><b>Post-production &amp; asset management.</b> Image selection, retouching notes, final files organized by channel.</span></li>
+      <li><span><b>Production.</b> Shoot day scheduled and coordinated across model, detail, product and packaging shots.</span></li>
+      <li><span><b>Post-production &amp; asset management.</b> Image selection, final files organized by channel.</span></li>
     </ol>
   </div>
 </section>
 
 <section id="holiday" class="dark-band">
   <div class="wrap">
-    <div class="kicker">05 &middot; Holiday campaign &middot; Forme Studio</div>
+    <div class="kicker">06 &middot; Holiday campaign &middot; Forme Studio</div>
     <h2 class="display">A holiday campaign, run like a production</h2>
     <p class="dek">The Grandma Series: a 30-second AI-assisted holiday film for my own brand, managed from brief to delivery with every revision tracked.</p>
     <div class="grid g2" style="margin-top:28px;align-items:start">
       <div class="film vert"><video playsinline preload="none" poster="../assets/img/grandma-poster.jpg" src="../assets/video/grandma-reel-nov30.mp4" aria-label="The Grandma Series, 30-second holiday film"></video><button class="playbtn" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><span class="playlabel">Play film &middot; 30 sec</span></div>
       <div class="facts">
-        <div><b>Role</b><span>Producer and art director: brief, storyboard, production, reviews, edit and delivery.</span></div>
-        <div><b>Process</b><span>Brief, a 20-still storyboard approved before any video, character references, review rounds, 720p video tests, then the final edit.</span></div>
+        <div><b>Role</b><span>Producer: brief, visual plan, production, reviews, edit and delivery.</span></div>
+        <div><b>Process</b><span>Brief, 20 key stills approved before any video, character references, review rounds, 720p video tests, then the final edit.</span></div>
         <div><b>Tracking</b><span>Every change logged against a take ID, so the current version and the reason it changed were always visible.</span></div>
-        <div><b>Deliverables</b><span>Vertical film for Reels, carousels, captions and scheduling files.</span></div>
+        <div><b>Deliverables</b><span>Vertical film for Reels, carousels and scheduling files.</span></div>
         <div><b>AI use</b><span>Scenes and people are AI-generated and disclosed as such; every asset checked against the real product.</span></div>
       </div>
     </div>
@@ -328,16 +385,16 @@ footer .display{font-size:clamp(44px,8vw,96px)}
 
 <section id="leadership">
   <div class="wrap">
-    <div class="kicker">06 &middot; Team leadership &amp; cross-functional partners</div>
+    <div class="kicker">07 &middot; Team leadership &amp; cross-functional partners</div>
     <h2 class="display">Leading with influence</h2>
     <p class="dek">Keeping complex, deadline-driven work moving with partners who do not report to me.</p>
     <div class="lead-cols">
       <div><b>Concurrent projects &middot; O&rsquo;Neil Langan Architects</b><p>As Project Manager, ran multiple concurrent luxury brand retail store projects for Balenciaga, and stores for Mecca Cosmetics Australia, Fabletics and Bonobos: schedules, dependencies, consultants and fabrication vendors through final delivery.</p></div>
-      <div><b>Brand stakeholders &amp; partners</b><p>Ran reviews and approvals with brand stakeholders, presenting 3D models and rendered presentations, and aligned consultants and fabricators who did not report to me.</p></div>
+      <div><b>Brand stakeholders &amp; partners</b><p>Ran reviews and approvals with brand stakeholders, presenting 3D models, and aligned consultants and fabricators who did not report to me.</p></div>
       <div><b>Building a small team</b><p>Hired and supervised team members at O&rsquo;Neil Langan (2020). At Doty Chou Objects, hired and managed a small team (2023) in full-time, contract and freelance roles: priorities, assignments, deadlines, feedback and final review.</p></div>
     </div>
     <div class="facts" style="margin-top:36px">
-      <div><b>Platforms</b><span>Monday.com, ClickUp, Google Sheets; Adobe Photoshop, Illustrator, InDesign, Lightroom; DaVinci Resolve</span></div>
+      <div><b>Platforms</b><span>Monday.com, ClickUp, Google Sheets; Claude Code (custom skills, subagents, agent orchestration); Adobe Photoshop, Illustrator, InDesign, Lightroom; DaVinci Resolve</span></div>
       <div><b>Education</b><span>Master of Architecture, Cranbrook Academy of Art</span></div>
     </div>
   </div>
